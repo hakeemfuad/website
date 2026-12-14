@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakeem Fuad</title>
+    <link rel="icon" type="svg" href="/website elements/hf-logo.svg">
+    
+    <!-- This script includes the Tailwind CSS library, which provides utility classes for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Inter is a clean, modern font that works well with Tailwind -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/css/gala.css">
+
+</head>
+<body style="background-color: #000;">
+    <div id="site-container" style="opacity: 0;">
+    <div id="welcome-overlay" class="welcome-overlay">
+        <h1 class="welcome-text">Welcome to The Gala</h1>
+    </div>
+    
+    <div id="menu-overlay" class="menu-overlay">
+        <nav class="menu-nav">
+            <a href="#" class="menu-link">The HF pants</a>
+            <a href="#" class="menu-link">The Gala</a>
+            <a href="#" class="menu-link">RSVP</a>
+            <a href="#" class="menu-link">Qloset</a>
+            <a href="#" class="menu-link">Archive</a>
+            <a href="#" class="menu-link">Contact</a>
+        </nav>
+    </div>
+    <!-- Hamburger Menu -->
+    <button class="hamburger-menu fixed top-0 left-0 flex flex-col justify-center items-center w-10 h-10 focus:outline-none group mt-4 ml-4 md:ml-8">
+        <span class="block w-6 bg-white mb-1.5 rounded"></span>
+        <span class="block w-6 bg-white mb-1.5 rounded"></span>
+        <span class="block w-6 bg-white rounded"></span>
+    </button>
+    <!-- Header with transparency on scroll -->
+    <header class="fixed top-0 left-0 w-full z-20 header-transition header-transparent flex items-center justify-between px-4 md:px-8 h-16">
+        <div id="header-center-content" class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 header-content">
+            <a data-page-link="/" style="cursor: pointer;">
+            <img id="gala-logo-header" src="/website elements/gala-logo.svg" alt="Gala Logo" class="logo-image-header">
+            <img id="hf-logo-header" src="/website elements/hf-logo.svg" alt="HF Logo" class="logo-image-header">
+            </a>
+        </div>
+        <div class="w-10 h-10"></div>
+    </header>
+
+    <!-- Animating Logo Containers -->
+    <div id="hf-logo-anim-container" class="logo-container is-active">
+        <img src="/website elements/hf-logo.svg" alt="HF Logo" class="logo-image">
+    </div>
+    
+    <div id="gala-logo-anim-container" class="logo-container">
+        <img src="/website elements/gala-logo.svg" alt="The Gala Logo" class="logo-image">
+    </div>
+
+    <!-- RSVP Button - positioned outside page wrapper for proper fixed positioning -->
+    <button id="rsvp-button" class="rsvp-button is-hidden">RSVP</button>
+
+    <div id="page-wrapper">
+
+    <div class="relative z-10 flex items-center justify-center h-screen">
+    </div>
+    <section class="w-full relative z-10" style="margin-top: -150px;">
+        <div class="floating-image-wrapper">
+            <img data-src="/website elements/Harmony.webp" alt="Harmony" class="lazy-media w-full h-auto">
+        </div>
+    </section>
+
+    <div class="relative z-10 flex items-center justify-center h-screen">
+        <div id="harmony-photo-container" class="w-[96%] h-[75%]">
+            <img data-src="/website elements/harmony2.jpg" alt="Harmony" class="lazy-media w-full h-full object-cover">
+        </div>
+    </div>
+
+    <section class="w-full h-screen flex items-center justify-center relative z-10" style="margin-top: 400px; margin-bottom: 200px;">
+        <div id="video-container" class="w-[80%] h-[80%]">
+            <video 
+                autoplay 
+                loop 
+                muted 
+                playsinline
+                id="background-video"
+                class="lazy-media w-full h-full object-cover"
+                data-src="/website page.mp4"
+            >
+            <source src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </section>
+
+    <section class="w-full h-full flex items-center justify-center relative z-10" style="margin-top: 400px; margin-bottom: 200px;">
+        <div id="miami-video-container" class="w-[98%] h-[98%]">
+            <video 
+                autoplay 
+                loop 
+                muted 
+                playsinline
+                id="miami-player-1"
+                class="lazy-media w-full h-full object-contain"
+                data-src="/miami1.mp4"
+            >
+                <source src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </section>
+    
+    <section class="w-full h-full flex items-center justify-center relative z-10" style="margin-top: 400px; margin-bottom: 200px;">
+        <div id="miami-photo-container" class="w-[98%] h-[98%]">
+            <img data-src="/website elements/miami3.jpg" alt="Miami" class="lazy-media w-full h-full object-contain">
+        </div>
+    </div> <!-- End page-wrapper -->
+
+    <div id="rsvp-modal-overlay" class="modal-overlay">
+        <div id="rsvp-modal" class="bottom-sheet-modal">
+            <div class="modal-drag-area">
+                <div class="grab-bar"></div>
+            </div>
+        </div>
+            <div class="modal-scroll-content">
+                <div class="modal-nav-grid">
+                    <a href="#" class="grid-button">About The Gala</a>
+                    <a href="#" class="grid-button">Qloset</a>
+                    <a href="#" class="grid-button">Contact</a>
+                    <a href="#" class="grid-button">Archive</a>
+                </div>
+
+                <p class="modal-text">
+                    Put in your email to reserve your spot for <i>The Gala</i>.
+                Live on <b>September 21st, 2025</b> in Vermont.
+                Location disclosed upon approval.
+                </p>
+                <form id="rsvp-form" class="modal-form">
+                    <div class="form-row">
+                        <input type="text" name="name" class="modal-input" placeholder="First Name" required>
+                        <input type="text" name="name" class="modal-input" placeholder="Last Name" required>
+                    </div>
+                    <input type="email" name="email" class="modal-input" placeholder="Email" required>
+                    <button type="submit" class="modal-submit-button">Reserve My Spot</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script src="/js/gala.js"></script>
+
+</body>
+</html>

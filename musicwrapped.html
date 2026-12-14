@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hakeem's Apple Music Wrapped</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* --- CORE SCROLL SNAP ARCHITECTURE --- */
+    html, body {
+      height: 100%;
+      margin: 0;
+      scroll-snap-type: y mandatory;
+      overflow-y: scroll;
+      overscroll-behavior-y: none;
+      touch-action: pan-y;
+      -webkit-overflow-scrolling: touch; 
+    }
+
+    main, section {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* --- UTILITIES --- */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3 { font-family: 'DM Serif Display', serif; }
+
+    /* CUSTOM SCROLLBARS */
+    .overflow-y-auto::-webkit-scrollbar { width: 6px; }
+    .overflow-y-auto::-webkit-scrollbar-track { background: transparent; }
+    .overflow-y-auto::-webkit-scrollbar-thumb {
+      background-color: rgba(255, 255, 255, 0.5); 
+      border-radius: 20px;
+    }
+    .overflow-y-auto::-webkit-scrollbar-thumb:hover { background-color: rgba(255, 255, 255, 0.8); }
+
+    .scrollbar-left { direction: rtl; padding-left: 4px; }
+    .scrollbar-left > * { direction: ltr; }
+
+    /* --- APPLE MUSIC AESTHETIC --- */
+    .text-apple-red { color: #fa2d48; }
+    .bg-apple-gray { background-color: #1c1c1e; }
+
+    /* --- ANIMATION ENGINES --- */
+    .observe-me {
+      opacity: 0;
+      transform: translateY(30px) scale(0.98);
+      transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                  transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: opacity, transform;
+    }
+    .observe-me.in-view { opacity: 1; transform: translateY(0) scale(1); }
+
+    .stagger-load > * {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .stagger-load.in-view > * { opacity: 1; transform: translateY(0); }
+    .stagger-load.in-view > *:nth-child(1) { transition-delay: 100ms; }
+    .stagger-load.in-view > *:nth-child(2) { transition-delay: 150ms; }
+    .stagger-load.in-view > *:nth-child(3) { transition-delay: 200ms; }
+    .stagger-load.in-view > *:nth-child(4) { transition-delay: 250ms; }
+    .stagger-load.in-view > *:nth-child(5) { transition-delay: 300ms; }
+    .stagger-load.in-view > *:nth-child(6) { transition-delay: 350ms; }
+    .stagger-load.in-view > *:nth-child(7) { transition-delay: 400ms; }
+    .stagger-load.in-view > *:nth-child(8) { transition-delay: 450ms; }
+    .stagger-load.in-view > *:nth-child(9) { transition-delay: 500ms; }
+    .stagger-load.in-view > *:nth-child(10) { transition-delay: 550ms; }
+    .stagger-load.in-view > *:nth-child(11) { transition-delay: 600ms; }
+    .stagger-load.in-view > *:nth-child(12) { transition-delay: 650ms; }
+    .stagger-load.in-view > *:nth-child(13) { transition-delay: 700ms; }
+    .stagger-load.in-view > *:nth-child(14) { transition-delay: 750ms; }
+    .stagger-load.in-view > *:nth-child(15) { transition-delay: 800ms; }
+
+    /* --- TEXT FX --- */
+    .text-reveal-shadow {
+      background: linear-gradient(to right, #6b7280 20%, #ffffff 50%, #6b7280 80%);
+      background-size: 200% auto;
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: text-shine 3s linear infinite;
+    }
+    .text-gold-shine {
+      background: linear-gradient(to right, #a16207 20%, #fde047 50%, #a16207 80%);
+      background-size: 200% auto;
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: text-shine 3s linear infinite;
+    }
+    @keyframes text-shine { to { background-position: 200% center; } }
+    
+    @keyframes float-fade {
+      0%, 100% { opacity: 0; transform: translate(0, 0); }
+      25% { opacity: 0.4; transform: translate(-10px, -10px); }
+      50% { opacity: 0.8; transform: translate(10px, 5px); }
+      75% { opacity: 0.4; transform: translate(-5px, 10px); }
+    }
+    @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(var(--tw-rotate)); }
+        50% { transform: translateY(-20px) rotate(var(--tw-rotate)); }
+    }
+    .floating-text {
+      position: absolute;
+      pointer-events: none;
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      color: #fa2d48;
+      font-size: 2rem;
+      opacity: 0;
+      z-index: 0;
+    }
+    
+    .snap-x-mandatory { scroll-snap-type: x mandatory; }
+    .snap-center { scroll-snap-align: center; }
+
+    /* PAGINATION DOTS */
+    .pagination-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: white;
+      opacity: 0.2;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+    .pagination-dot:hover { opacity: 0.5; }
+    .pagination-dot.active {
+      opacity: 1;
+      background-color: #fa2d48;
+      transform: scale(1.25);
+    }
+
+    /* --- PLAYER & LIST INTERACTION --- */
+    .song-row.playing .song-img-container::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(2px);
+    }
+    .song-row.playing .song-img-overlay { opacity: 1; }
+    .song-img-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+  </style>
+
+  <script src="https://www.aura.build/FxFilter.js"></script>
+</head>
+
+<body class="bg-black text-apple-red antialiased selection:bg-red-500/30 overflow-x-hidden min-h-screen relative pb-0">
+  
+  <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+    <div class="absolute top-[-10%] left-[-10%] w-[60vw] h-[60vw] bg-neutral-900/40 rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] bg-red-900/10 rounded-full blur-[120px]"></div>
+  </div>
+
+  <nav class="fixed flex md:px-12 backdrop-blur-[2px] z-50 bg-gradient-to-b from-black/80 to-transparent pt-6 pr-6 pb-6 pl-6 top-0 right-0 left-0 items-center justify-between pointer-events-none">
+    
+    <div class="flex items-center gap-2 group cursor-pointer pointer-events-auto">
+      <div class="w-10 h-10 flex items-center justify-center bg-white/10 backdrop-blur-md rounded-xl border border-white/10 group-hover:bg-white/20 transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-music text-white">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </div>
+      <span class="text-xl font-medium tracking-tight hidden md:block text-white">Music</span>
+    </div>
+
+    <div id="mini-player" class="pointer-events-auto relative md:w-[450px] w-full max-w-[60vw] h-14 rounded-2xl border border-white/10 overflow-hidden flex items-center px-3 gap-3 transition-all duration-700 opacity-0 scale-95 observe-me [--fx-filter:blur(20px)_liquid-glass(0,10)_saturate(1.25)_noise(0.2,1,0)] shadow-2xl bg-black/60 backdrop-blur-xl group">
+      
+        <div class="flex items-center gap-3 w-full">
+            <div class="w-9 h-9 rounded-md bg-neutral-800 overflow-hidden relative flex-shrink-0 shadow-lg" id="mp-art-container">
+               <img id="mp-art" src="" class="w-full h-full object-cover opacity-90">
+            </div>
+
+            <div class="flex flex-col flex-1 min-w-0 justify-center">
+                <div class="flex items-center gap-2">
+                    <h4 id="mp-title" class="text-white font-medium text-sm truncate font-[Inter] leading-none">Select a song</h4>
+                    <div id="mp-visualizer" class="flex items-end gap-[2px] h-3 opacity-0 transition-opacity duration-300">
+                        <div class="w-[2px] bg-apple-red h-full animate-[bounce_0.8s_infinite] origin-bottom"></div>
+                        <div class="w-[2px] bg-apple-red h-[60%] animate-[bounce_1.2s_infinite_0.1s] origin-bottom"></div>
+                        <div class="w-[2px] bg-apple-red h-[80%] animate-[bounce_1.0s_infinite_0.2s] origin-bottom"></div>
+                    </div>
+                </div>
+                <p id="mp-artist" class="text-neutral-400 text-[10px] uppercase tracking-wider truncate mt-1">Hakeem's Wrapped</p>
+            </div>
+
+            <div class="flex items-center gap-3 pr-1">
+                <button id="mp-play-btn" class="w-8 h-8 flex items-center justify-center text-white bg-white/10 rounded-full hover:bg-white/20 hover:scale-105 transition-all active:scale-95">
+                    <svg id="mp-icon-play" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none" class="block ml-0.5">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    <svg id="mp-icon-pause" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none" class="hidden">
+                        <rect x="6" y="4" width="4" height="16"></rect>
+                        <rect x="14" y="4" width="4" height="16"></rect>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 h-[2px] bg-white/5 w-full pointer-events-none">
+            <div id="mp-progress" class="h-full bg-apple-red w-[0%] transition-all duration-300 shadow-[0_0_10px_rgba(250,45,72,0.5)]"></div>
+        </div>
+    </div>
+
+    <div class="flex items-center gap-4 pointer-events-auto">
+      <div class="w-10 h-10 rounded-full bg-neutral-800 border border-white/10 flex items-center justify-center overflow-hidden">
+        <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/8e905566-c171-4413-ac07-a1ff361eb20a_320w.jpg?w=800&q=80" alt="Profile" class="w-full h-full object-cover opacity-80">
+      </div>
+    </div>
+  </nav>
+
+  <main id="landing" class="w-full relative [--fx-filter:blur(10px)_liquid-glass(0,10)_saturate(1.25)_noise(0.5,1,0)] items-center justify-center">
+    <div class="relative z-30 text-center max-w-5xl mx-auto">
+      <h1 class="md:text-9xl leading-[0.9] md:leading-[0.85] bg-clip-text text-7xl text-transparent tracking-tighter bg-gradient-to-b from-white via-white to-neutral-500 drop-shadow-2xl">
+        Hakeem's<br>Replay '25
+      </h1>
+      <p class="md:mt-4 md:text-5xl text-apple-red animate-pulse text-3xl italic tracking-tight font-serif opacity-90 mt-4">
+        Allow me to put you on.
+      </p>
+    </div>
+
+    <div class="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-hidden">
+      <div class="absolute top-[20%] left-[10%] w-32 h-32 md:w-48 md:h-48 bg-neutral-800/30 backdrop-blur-sm border border-white/5 rounded-2xl rotate-[-6deg] animate-[float_6s_ease-in-out_infinite]" style="transition-delay: 100ms;">
+        <img src="https://images.genius.com/aae7c30417b83d27a3699df0536edf40.1000x1000x1.jpg?w=800&q=80" class="w-full h-full object-cover rounded-xl opacity-60">
+      </div>
+      <div class="absolute bottom-[25%] right-[10%] w-40 h-40 md:w-56 md:h-56 bg-neutral-800/30 backdrop-blur-sm border border-white/5 rounded-2xl rotate-[4deg] animate-[float_8s_ease-in-out_infinite_1s]" style="transition-delay: 200ms;">
+        <img src="https://f4.bcbits.com/img/a3096850356_16.jpg?w=800&q=80" class="w-full h-full object-cover rounded-xl opacity-60">
+      </div>
+      <div class="absolute top-[15%] right-[5%] w-28 h-28 md:w-40 md:h-40 bg-neutral-800/30 backdrop-blur-sm border border-white/5 rounded-2xl rotate-[12deg] animate-[float_7s_ease-in-out_infinite_0.5s]" style="transition-delay: 300ms;">
+        <img src="https://i.scdn.co/image/ab67616d00001e02b1f55df876611438658fd16c" class="w-full h-full object-cover rounded-xl opacity-60 bg-neutral-800">
+      </div>
+      <div class="absolute bottom-[20%] left-[-5%] md:left-[5%] w-36 h-36 md:w-52 md:h-52 bg-neutral-800/30 backdrop-blur-sm border border-white/5 rounded-2xl rotate-[-8deg] animate-[float_9s_ease-in-out_infinite_1.5s]" style="transition-delay: 400ms;">
+        <img src="https://i.scdn.co/image/ab67616d0000b273c31c95546640dc0c9a9b0c56" class="w-full h-full object-cover rounded-xl opacity-60 bg-neutral-800">
+      </div>
+    </div>
+
+    <div class="flex flex-col animate-bounce opacity-40 absolute bottom-10 gap-x-3 gap-y-3 items-center w-full">
+      <span class="uppercase text-xs text-neutral-500 tracking-widest text-white">Scroll to listen</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down text-slate-50 w-[20px] h-[20px]">
+        <path d="m6 9 6 6 6-6"></path>
+      </svg>
+    </div>
+  </main>
+
+  <section class="md:px-8 z-20 max-w-6xl mx-auto w-full px-4 py-20 md:py-0" id="absolute-heaters">
+    <div class="flex flex-col md:flex-row md:items-end justify-center gap-6 mb-8 observe-me">
+      <div class="text-center blur-none">
+        <h2 class="md:text-5xl text-reveal-shadow text-4xl font-semibold tracking-tight font-[Inter] text-center mb-2 shadow-2xl backdrop-blur-3xl">
+          Absolute Heaters
+        </h2>
+        <h2 class="text-reveal-shadow md:text-2xl text-xl font-semibold tracking-tight font-[Inter] text-center mb-2 shadow-2xl backdrop-blur-3xl">
+          The only rotation you need.
+        </h2>
+      </div>
+    </div>
+
+    <div id="heaters-carousel" class="flex overflow-x-auto snap-x-mandatory w-full gap-6 pb-4 no-scrollbar items-start observe-me" style="transition-delay: 200ms;">
+      
+      <div class="snap-center w-full md:w-[600px] flex-shrink-0 relative bg-white/5 border border-white/10 rounded-3xl p-2 md:p-6 overflow-hidden">
+        <div class="text-apple-red z-10 text-2xl italic font-serif opacity-90 absolute left-10 top-5">Songs</div>
+        <div class="flex flex-col w-full mt-10 stagger-load overflow-y-auto h-[50svh] md:h-[450px] pr-1 scrollbar-left" id="songs-list">
+          
+          <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">01</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-md overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+              <img src="https://images.genius.com/aae7c30417b83d27a3699df0536edf40.1000x1000x1.jpg" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Koop Island Blues</h3>
+              <p class="md:text-base text-sm text-neutral-500">Koop · 326 Plays</p>
+            </div>
+          </div>
+
+          <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">02</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-md overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+              <img src="https://f4.bcbits.com/img/a3096850356_16.jpg?w=800&q=80" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Prettiest Virgin</h3>
+              <p class="md:text-base text-sm text-neutral-500">Agar Agar · 157 Plays</p>
+            </div>
+          </div>
+
+          <div class="group song-row flex items-center gap-3 md:gap-5 p-2 md:p-3 rounded-xl hover:bg-white/5 transition-colors cursor-pointer border-b border-white/5">
+             <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">03</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-md overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+              <img src="https://i.scdn.co/image/ab67616d0000b273860dd729a4d30fc4df0a64fc?w=800&q=80" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Wondrous Place</h3>
+              <p class="md:text-base truncate text-sm text-neutral-500">Drug Store Romeos · 149 Plays</p>
+            </div>
+          </div>
+
+          <div class="group song-row flex items-center gap-3 md:gap-5 p-2 md:p-3 rounded-xl hover:bg-white/5 transition-colors cursor-pointer border-b border-white/5">
+             <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">04</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-md overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+              <img src="https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/f2/9c/0c/f29c0c3e-4a46-524e-9f9f-b08bff8c230d/884501976206.jpg/600x600bf-60.jpg" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="md:text-lg leading-tight text-base font-medium text-white font-[Inter]">Sky Full of Stars</h3>
+              <p class="text-neutral-500 text-sm md:text-base truncate">Kathryn Kaye · 144 Plays</p>
+            </div>
+          </div>
+
+          <div class="group song-row flex items-center gap-3 md:gap-5 p-2 md:p-3 rounded-xl hover:bg-white/5 transition-colors cursor-pointer border-b border-white/5">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">05</div>
+           <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-md overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+             <img src="https://cdn-images.dzcdn.net/images/cover/93edf971432d32628f5f44676f2a6b77/500x500.jpg?w=800&q=80" class="w-full h-full object-cover">
+           </div>
+           <div class="flex-1 min-w-0 flex flex-col justify-center">
+             <h3 class="text-white font-medium text-base md:text-lg truncate font-[Inter] leading-tight">Il te suffisait que je t'aime</h3>
+             <p class="md:text-base truncate text-sm text-neutral-500">Charles Aznavour · 144 Plays</p>
+           </div>
+         </div>
+
+         <div class="group song-row flex items-center gap-3 md:gap-5 p-2 md:p-3 rounded-xl hover:bg-white/5 transition-colors cursor-pointer border-b border-white/5">
+          <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">06</div>
+          <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-md overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+            <img src="https://i.scdn.co/image/ab67616d0000b273d199934fc3acd36a4df79ac2?w=800&q=80" class="w-full h-full object-cover">
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col justify-center">
+            <h3 class="text-white font-medium text-base md:text-lg truncate font-[Inter] leading-tight">Morphine</h3>
+            <p class="md:text-base truncate text-sm text-neutral-500">Boy Harsher · 141 Plays</p>
+          </div>
+        </div>
+        
+        <div class="group song-row flex items-center gap-3 md:gap-5 p-2 md:p-3 rounded-xl hover:bg-white/5 transition-colors cursor-pointer border-b border-white/5">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">07</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-md overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+              <img src="https://upload.wikimedia.org/wikipedia/en/3/33/Shin_Godzilla_%28Original_Motion_Picture_Soundtrack%29.jpg?w=800&q=80" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Who Will Know</h3>
+              <p class="md:text-base text-sm text-neutral-500">Shiro SAGISU · 140 Plays</p>
+            </div>
+        </div>
+        
+        <div class="group song-row flex items-center gap-3 md:gap-5 p-2 md:p-3 rounded-xl hover:bg-white/5 transition-colors cursor-pointer border-b border-white/5">
+          <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">08</div>
+          <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-md overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+            <img src="https://f4.bcbits.com/img/a2905710064_16.jpg?w=800&q=80" class="w-full h-full object-cover">
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col justify-center">
+            <h3 class="md:text-lg truncate leading-tight text-base font-medium text-white font-[Inter]">Shower</h3>
+            <p class="md:text-base text-sm text-neutral-500">Michelle Gurevich · 138 Plays</p>
+          </div>
+        </div>
+
+        <div class="group song-row flex items-center gap-3 md:gap-5 p-2 md:p-3 rounded-xl hover:bg-white/5 transition-colors cursor-pointer border-b border-white/5">
+          <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">09</div>
+          <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-md overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+            <img src="https://f4.bcbits.com/img/a3096850356_16.jpg?w=800&q=80" class="w-full h-full object-cover">
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col justify-center">
+            <h3 class="md:text-lg leading-tight text-base font-medium text-white font-[Inter] truncate">I'm That Guy</h3>
+            <p class="md:text-base text-sm text-neutral-500 truncate">Agar Agar · 127 Plays</p>
+          </div>
+        </div>
+
+        <div class="group song-row flex items-center gap-3 md:gap-5 p-2 md:p-3 rounded-xl hover:bg-white/5 transition-colors cursor-pointer border-b border-white/5">
+          <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">10</div>
+          <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-md overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/87/bf/a2/87bfa2fa-0e63-f55e-9ab8-589eb1cf7c2e/cover.jpg/1200x630bb.jpg" class="w-full h-full object-cover">
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col justify-center">
+            <h3 class="md:text-lg leading-tight text-base font-medium text-white font-[Inter] truncate">Black Car</h3>
+            <p class="md:text-base text-sm text-neutral-500 truncate">Beach House · 122 Plays</p>
+          </div>
+        </div>
+
+        <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">11</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-md overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+              <img src="https://i.scdn.co/image/ab67616d0000b273e6e132a1ec5defe38a18827d" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="md:text-lg leading-tight text-base font-medium text-white font-[Inter]">Welcome Progress</h3>
+              <p class="md:text-base text-sm text-neutral-500">Scntfc · 119 Plays</p>
+            </div>
+        </div>
+
+        <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">12</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-md overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+              <img src="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/c2/ec/7f/c2ec7f3e-7d26-c2f4-8373-ddfc24c2bbf1/859718364252_cover.jpg/486x486bb.png" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="md:text-lg leading-tight text-base font-medium text-white font-[Inter]">First Six Months of Love</h3>
+              <p class="md:text-base text-sm text-neutral-500">Michelle Gurevich · 118 Plays</p>
+            </div>
+        </div>
+
+        <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">13</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-md overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+              <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f2/94/f3/f294f387-2181-7bb2-2bac-de8e96886982/199316234022_cover.jpg/486x486bb.png" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="md:text-lg leading-tight text-base font-medium text-white font-[Inter]">A Lonely Detective</h3>
+              <p class="md:text-base text-sm text-neutral-500">Destin Conrad · 114 Plays</p>
+            </div>
+        </div>
+
+        <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">14</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-md overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+              <img src="https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/88/1f/f5/881ff5d1-1214-1ee1-baba-1e24a4afbf1c/4250506829612_cover.jpg/600x600bf-60.jpg" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="md:text-lg leading-tight text-base font-medium text-white font-[Inter]">Run (Remastered)</h3>
+              <p class="md:text-base text-sm text-neutral-500">Boy Harsher · 105 Plays</p>
+            </div>
+        </div>
+
+        <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">15</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-md overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+              <img src="https://is1-ssl.mzstatic.com/image/thumb/Music62/v4/bc/eb/5c/bceb5cd6-0596-c7b0-c6fe-a36f04bb89a7/859718317630_cover.jpg/1200x630bb.jpg" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="md:text-lg leading-tight text-base font-medium text-white font-[Inter]">Keep In Mind</h3>
+              <p class="md:text-base text-sm text-neutral-500">Michelle Gurevich · 102 Plays</p>
+            </div>
+        </div>
+
+        </div>
+      </div>
+
+      <div class="snap-center w-full md:w-[600px] flex-shrink-0 relative bg-white/5 border border-white/10 rounded-3xl p-2 md:p-6 overflow-hidden">
+        <div class="text-apple-red z-10 text-2xl italic font-serif opacity-90 absolute left-10 top-5">Artists</div>
+        <div class="flex flex-col w-full mt-10 stagger-load overflow-y-auto h-[50svh] md:h-[450px] pr-1 scrollbar-left" id="artists-list">
+          
+          <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">01</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+              <img src="https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/46/4f/95/464f953c-cdb5-3154-2dea-8c9646ac4b70/pr_source.png/486x486bb.png" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Michelle Gurevich</h3>
+              <p class="md:text-base text-sm text-neutral-500">5,482 Minutes</p>
+            </div>
+          </div>
+          
+          <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">02</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+              <img src="https://is1-ssl.mzstatic.com/image/thumb/Features112/v4/fa/ee/93/faee934d-82b0-ea73-bd2e-9fad7c920a68/mzl.hkhyvonr.jpg/486x486bb.png?w=800&q=80" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Boy Harsher</h3>
+              <p class="md:text-base text-sm text-neutral-500">2,912 Minutes</p>
+            </div>
+          </div>
+
+          <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">03</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+              <img src="https://lastfm.freetls.fastly.net/i/u/500x500/14409a94317df089adefefb82401350b?w=800&q=80" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Agar Agar</h3>
+              <p class="md:text-base text-sm text-neutral-500">2,622 Minutes</p>
+            </div>
+          </div>
+
+          <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">04</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+              <img src="https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/b1/88/27/b1882799-eb91-6889-6e29-93314cb4f147/mzl.zxivfxdm.jpg/486x486bb.png" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Charles Aznavour</h3>
+              <p class="md:text-base text-sm text-neutral-500">2,568 Minutes</p>
+            </div>
+          </div>
+          
+          <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">05</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+              <img src="https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/6f/4d/ca/6f4dcaaa-3fe0-4880-daac-bdc8b927e421/mza_5919709774727005481.png/486x486bb.png" class="opacity-70 w-full h-full object-cover grayscale">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Billie Holiday</h3>
+              <p class="md:text-base text-sm text-neutral-500">1,604 Minutes</p>
+            </div>
+          </div>
+
+          <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">06</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+              <img src="https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/f4/d4/70/f4d470f9-d15a-be8d-add5-d53340dac9c1/mzl.larabvqb.jpg/486x486bb.png" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Mac Miller</h3>
+              <p class="md:text-base text-sm text-neutral-500">1,459 Minutes</p>
+            </div>
+          </div>
+
+          <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">07</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+              <img src="https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/4b/86/90/4b8690ee-dab5-6aea-0080-138c7d29d3d2/ami-identity-a9b8d976fe72d34a0da012252f754e66-2024-10-21T17-12-59.895Z_cropped.png/486x486bb.png" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Wizkid</h3>
+              <p class="md:text-base text-sm text-neutral-500">1,392 Minutes</p>
+            </div>
+          </div>
+
+          <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">08</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+              <img src="https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/8a/7f/aa/8a7faa0f-1d60-8e4d-1ac0-d835e9d6574a/ami-identity-37880238a23a47d53d01a6f4e67f0167-2025-01-24T04-53-52.460Z_cropped.png/486x486bb.png" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="md:text-lg leading-tight text-base font-medium text-white font-[Inter]">Travis Scott</h3>
+              <p class="md:text-base text-sm text-neutral-500">1,259 Minutes</p>
+            </div>
+          </div>
+
+          <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">09</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+                <img src="https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/69/29/23/692923e3-6f46-405a-ff72-c0fe8f26aba1/ami-identity-c51b69b9acbf455892b4284c4e189d87-2025-03-21T03-58-35.457Z_cropped.png/486x486bb.png" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="md:text-lg leading-tight text-base font-medium text-white font-[Inter]">Destin Conrad</h3>
+              <p class="md:text-base text-sm text-neutral-500">1,190 Minutes</p>
+            </div>
+          </div>
+
+          <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+            <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">10</div>
+            <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+                  <img src="https://i1.sndcdn.com/avatars-000117591318-nn2u9v-t1080x1080.jpg" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center">
+              <h3 class="md:text-lg leading-tight text-base font-medium text-white font-[Inter]">Kathryn Kaye</h3>
+              <p class="md:text-base text-sm text-neutral-500">1,159 Minutes</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-center gap-3 mt-4 observe-me" id="heaters-dots" style="transition-delay: 400ms;">
+      <div class="pagination-dot active" data-index="0"></div>
+      <div class="pagination-dot" data-index="1"></div>
+    </div>
+  </section>
+  
+  <section class="overflow-hidden w-full relative items-center justify-center" id="good-song">
+    <div class="text-center w-full z-10 pr-4 pl-4 relative observe-me">
+      <h1 class="md:text-8xl leading-[0.9] md:leading-[0.85] bg-clip-text text-6xl text-transparent tracking-tighter bg-gradient-to-b from-white via-white to-neutral-500 drop-shadow-2xl">
+        What makes a<br>
+        <span class="text-gold-shine">GREAT</span> song?
+      </h1>
+    </div>
+
+    <div class="absolute inset-0 w-full h-full pointer-events-none overflow-hidden">
+      <span class="floating-text" style="top: 20%; left: 10%; animation: float-fade 6s ease-in-out infinite;">Emotional</span>
+      <span class="floating-text" style="top: 60%; left: 80%; animation: float-fade 8s ease-in-out infinite 1s;">Ethereal</span>
+      <span class="floating-text" style="top: 30%; right: 15%; animation: float-fade 7s ease-in-out infinite 0.5s;">Transcedental</span>
+      <span class="floating-text" style="bottom: 25%; left: 20%; animation: float-fade 9s ease-in-out infinite 1.5s;">Impactful</span>
+      <span class="floating-text" style="top: 70%; right: 30%; animation: float-fade 5s ease-in-out infinite 2s;">Sublime</span>
+    </div>
+  </section>
+
+ <section class="md:px-8 z-20 max-w-6xl mr-auto ml-auto pr-4 pl-4 relative pt-10 pb-2 md:py-0" id="cant-forget-visuals">
+    <div class="flex flex-col md:flex-row md:items-end justify-center gap-6 mb-8 observe-me">
+        <div class="text-center blur-none">
+          <h2 class="md:text-5xl text-reveal-shadow text-4xl font-semibold tracking-tight font-[Inter] text-center mb-2 shadow-2xl backdrop-blur-3xl">
+            Can't Forget the Visuals
+          </h2>
+          <h2 class="text-reveal-shadow md:text-2xl flex items-center justify-center gap-2 text-xl font-semibold tracking-tight font-[Inter] text-center mb-2 shadow-2xl backdrop-blur-3xl">
+            My top <span class="inline-flex items-center">
+              <svg viewBox="0 0 24 24" class="w-8 h-8 text-[#FF0000] fill-current" xmlns="http://www.w3.org/2000/svg">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+              </svg>
+            </span> Channels and Interests
+          </h2>
+        </div>
+    </div>
+      
+    <div id="visuals-carousel" class="flex overflow-x-auto snap-x-mandatory w-full gap-6 pb-4 no-scrollbar items-start justify-start md:justify-center md:px-0 px-4 observe-me" style="transition-delay: 200ms;">
+        
+        <div class="snap-center w-full md:w-[600px] flex-shrink-0 relative bg-white/5 border border-white/10 rounded-3xl p-4 md:p-6 overflow-hidden">
+          <div class="text-apple-red z-10 text-2xl italic font-serif opacity-90 absolute left-10 top-5">Channels</div>
+          
+          <div class="flex flex-col w-full mt-10 stagger-load overflow-y-auto h-[40svh] md:h-[450px] scrollbar-left">
+            
+            <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+              <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">01</div>
+              <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+                <img src="https://yt3.googleusercontent.com/og8-k9sj6tzQR_6ze8iWjtPrE7uIqu7tzNhEAC1UKvlggs8FzvVPr3p3vBmGvbrym9zDdOkL=s900-c-k-c0x00ffffff-no-rj" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col justify-center">
+                <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">WolfeyVGC</h3>
+              </div>
+            </div>
+
+            <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+                <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">02</div>
+                <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+                  <img src="https://upload.wikimedia.org/wikipedia/en/6/65/Kurzgesagt.png" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 min-w-0 flex flex-col justify-center">
+                  <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Kurzgesagt - In a Nutshell</h3>
+                </div>
+              </div>
+
+              <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+                <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">03</div>
+                <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+                  <img src="https://yt3.googleusercontent.com/4M-bkor36ItgNFjtmWYfrFei1NkYTdD4KDjz2MqhgUveNL6yWDOm_J8l9jzhYsaaTAsb6k3DoD4=s900-c-k-c0x00ffffff-no-rj" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 min-w-0 flex flex-col justify-center">
+                  <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">JakeAndAmir</h3>
+                </div>
+              </div>
+
+              <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+                <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">04</div>
+                <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+                  <img src="https://yt3.googleusercontent.com/5l1X2fpJR7uB2iaXfl7OQuOzQ1NSPFzQGfLRIW1HAO46zYGO_jveE8XUhT5cC63YTQvxW3kGuQ=s900-c-k-c0x00ffffff-no-rj?w=800&q=80" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 min-w-0 flex flex-col justify-center">
+                  <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Johnathan Bi</h3>
+                </div>
+              </div>
+
+              <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+                <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">05</div>
+                <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+                  <img src="https://yt3.googleusercontent.com/ytc/AIdro_mDkPxfLcbFrde6oUBVcXb14TBPB_y2mgvHwPx2bGlMTw=s900-c-k-c0x00ffffff-no-rj" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 min-w-0 flex flex-col justify-center">
+                  <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Jimothy Cool</h3>
+                </div>
+              </div>
+
+              <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+                <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">06</div>
+                <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+                  <img src="https://yt3.googleusercontent.com/MMA__1CAd9dvJSOtXbmh_U2sSgVCtjsyO0KAjUpue1mxRgVYZNl3Q76XlNndFf_hpaQdZPDP82c=s900-c-k-c0x00ffffff-no-rj" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 min-w-0 flex flex-col justify-center">
+                  <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">B-rad</h3>
+                </div>
+              </div>
+
+              <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+                <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">07</div>
+                <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+                  <img src="https://yt3.googleusercontent.com/FaXFjFDVM8EECqYNXjsrjPlBSLPaV6Kfll44hCm8VtqifulHKSp7XmbsSeUfTDYWRtC_Ul_c=s900-c-k-c0x00ffffff-no-rj" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 min-w-0 flex flex-col justify-center">
+                  <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">voidzilla</h3>
+                </div>
+              </div>
+
+              <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+                <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">08</div>
+                <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+                  <img src="https://yt3.googleusercontent.com/fxDqgQppI2GXnrfrZwm5mALdYSGGZntboIkrCFh3pdwHY3_5MZqPCbIbgoUpUDjetXVXFLsBm3Q=s900-c-k-c0x00ffffff-no-rj" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 min-w-0 flex flex-col justify-center">
+                  <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Modern MBA</h3>
+                </div>
+              </div>
+
+              <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+                <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">09</div>
+                <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+                  <img src="https://yt3.googleusercontent.com/ytc/AIdro_mKzklyPPhghBJQH5H3HpZ108YcE618DBRLAvRUD1AjKNw=s900-c-k-c0x00ffffff-no-rj" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 min-w-0 flex flex-col justify-center">
+                  <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Fireship</h3>
+                </div>
+              </div>
+
+              <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-2 pr-2 pb-2 pl-2 gap-x-3 gap-y-3 items-center">
+                <div class="w-6 flex justify-center text-neutral-600 font-mono text-xs">10</div>
+                <div class="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0 rounded-full overflow-hidden bg-neutral-800 group-hover:scale-105 transition-transform duration-300">
+                  <img src="https://yt3.googleusercontent.com/ytc/AIdro_kLOvoCDsmlUy1HOCk5kQASKch1NDCNqDx3KNR_cV9m3F4=s900-c-k-c0x00ffffff-no-rj" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 min-w-0 flex flex-col justify-center">
+                  <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">After Skool</h3>
+                </div>
+              </div>
+
+          </div>
+        </div>
+    
+        <div class="snap-center w-full md:w-[600px] flex-shrink-0 relative bg-white/5 border border-white/10 rounded-3xl p-4 md:p-6 overflow-hidden">
+          <div class="text-apple-red z-10 text-2xl italic font-serif opacity-90 absolute left-10 top-5">Interests</div>
+          
+          <div class="flex flex-col w-full mt-10 stagger-load overflow-y-auto h-[40svh] md:h-[450px] scrollbar-left">
+            
+            <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-4 pr-2 pb-4 pl-2 gap-x-3 gap-y-3 items-center">
+              <div class="w-6 flex justify-center text-neutral-600 font-mono text-2xl md:text-3xl font-bold">1</div>
+              <div class="flex-1 min-w-0 flex flex-col justify-center gap-2">
+                <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">AI and machine learning</h3>
+                <div class="relative w-full h-[2px] bg-neutral-800 rounded-full mt-1">
+                  <div class="absolute top-0 left-0 h-full bg-[#fa2d48] rounded-full group-hover:shadow-[0_0_10px_#fa2d48] transition-all duration-500" style="width: 80%">
+                     <div class="absolute -right-1.5 -top-[4px] w-2.5 h-2.5 bg-[#fa2d48] rounded-full shadow-[0_0_5px_#fa2d48]"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-4 pr-2 pb-4 pl-2 gap-x-3 gap-y-3 items-center">
+                <div class="w-6 flex justify-center text-neutral-600 font-mono text-2xl md:text-3xl font-bold">2</div>
+                <div class="flex-1 min-w-0 flex flex-col justify-center gap-2">
+                  <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Business case studies</h3>
+                  <div class="relative w-full h-[2px] bg-neutral-800 rounded-full mt-1">
+                    <div class="absolute top-0 left-0 h-full bg-[#fa2d48] rounded-full group-hover:shadow-[0_0_10px_#fa2d48] transition-all duration-500" style="width: 70%">
+                       <div class="absolute -right-1.5 -top-[4px] w-2.5 h-2.5 bg-[#fa2d48] rounded-full shadow-[0_0_5px_#fa2d48]"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-4 pr-2 pb-4 pl-2 gap-x-3 gap-y-3 items-center">
+                <div class="w-6 flex justify-center text-neutral-600 font-mono text-2xl md:text-3xl font-bold">3</div>
+                <div class="flex-1 min-w-0 flex flex-col justify-center gap-2">
+                  <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">gaming industry news</h3>
+                  <div class="relative w-full h-[2px] bg-neutral-800 rounded-full mt-1">
+                    <div class="absolute top-0 left-0 h-full bg-[#fa2d48] rounded-full group-hover:shadow-[0_0_10px_#fa2d48] transition-all duration-500" style="width: 55%">
+                       <div class="absolute -right-1.5 -top-[4px] w-2.5 h-2.5 bg-[#fa2d48] rounded-full shadow-[0_0_5px_#fa2d48]"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-4 pr-2 pb-4 pl-2 gap-x-3 gap-y-3 items-center">
+                <div class="w-6 flex justify-center text-neutral-600 font-mono text-2xl md:text-3xl font-bold">4</div>
+                <div class="flex-1 min-w-0 flex flex-col justify-center gap-2">
+                  <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Movie analysis</h3>
+                  <div class="relative w-full h-[2px] bg-neutral-800 rounded-full mt-1">
+                    <div class="absolute top-0 left-0 h-full bg-[#fa2d48] rounded-full group-hover:shadow-[0_0_10px_#fa2d48] transition-all duration-500" style="width: 45%">
+                       <div class="absolute -right-1.5 -top-[4px] w-2.5 h-2.5 bg-[#fa2d48] rounded-full shadow-[0_0_5px_#fa2d48]"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="group song-row flex md:gap-5 md:p-3 hover:bg-white/5 transition-colors cursor-pointer border-white/5 rounded-xl border-b pt-4 pr-2 pb-4 pl-2 gap-x-3 gap-y-3 items-center">
+                <div class="w-6 flex justify-center text-neutral-600 font-mono text-2xl md:text-3xl font-bold">5</div>
+                <div class="flex-1 min-w-0 flex flex-col justify-center gap-2">
+                  <h3 class="text-white font-medium text-base md:text-lg font-[Inter] leading-tight">Car reviews</h3>
+                  <div class="relative w-full h-[2px] bg-neutral-800 rounded-full mt-1">
+                    <div class="absolute top-0 left-0 h-full bg-[#fa2d48] rounded-full group-hover:shadow-[0_0_10px_#fa2d48] transition-all duration-500" style="width: 25%">
+                       <div class="absolute -right-1.5 -top-[4px] w-2.5 h-2.5 bg-[#fa2d48] rounded-full shadow-[0_0_5px_#fa2d48]"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+          </div>
+        </div>
+    </div>
+
+    <div class="flex justify-center gap-3 mt-4 observe-me" id="visuals-dots" style="transition-delay: 400ms;">
+      <div class="pagination-dot active" data-index="0"></div>
+      <div class="pagination-dot" data-index="1"></div>
+    </div>
+  </section>
+
+  <section class="items-center justify-center relative z-20" id="thank-you">
+    <div class="text-center w-full max-w-6xl mx-auto px-4 relative observe-me">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] bg-white/5 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+
+        <h1 class="md:text-8xl text-6xl leading-[1.1] md:leading-[1.1] bg-clip-text text-transparent tracking-tighter bg-gradient-to-b from-white via-white to-neutral-500 drop-shadow-2xl">
+            What a great year<br>it's been.
+        </h1>
+        <h1 class="md:text-8xl text-6xl leading-[1.1] md:leading-[1.1] bg-clip-text text-transparent tracking-tighter bg-gradient-to-b from-white via-white to-neutral-500 drop-shadow-2xl mt-4">
+            Let's be <span class="text-gold-shine">GREAT</span> in 2026.
+        </h1>
+    </div>
+  </section>
+
+  <script>
+    lucide.createIcons();
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- 1. OBSERVER ENGINE ---
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('in-view');
+            });
+        }, observerOptions);
+        document.querySelectorAll('.observe-me, .stagger-load').forEach(t => observer.observe(t));
+
+        // --- 2. CAROUSEL LOGIC ---
+        function linkCarouselToDots(carouselId, dotsId) {
+            const carousel = document.getElementById(carouselId);
+            const dotsContainer = document.getElementById(dotsId);
+            if (!carousel || !dotsContainer) return;
+            const dots = dotsContainer.querySelectorAll('.pagination-dot');
+
+            carousel.addEventListener('scroll', () => {
+                const scrollLeft = carousel.scrollLeft;
+                const width = carousel.offsetWidth;
+                const index = Math.round((scrollLeft) / (width / 2 + 100)) > 0 ? 1 : 0;
+                dots.forEach(d => d.classList.remove('active'));
+                if (dots[index]) dots[index].classList.add('active');
+            }, { passive: true });
+
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    const targetSlide = carousel.children[index];
+                    if (targetSlide) targetSlide.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                });
+            });
+        }
+        linkCarouselToDots('heaters-carousel', 'heaters-dots');
+        linkCarouselToDots('visuals-carousel', 'visuals-dots');
+
+
+        // --- 3. MUSIC PLAYER LOGIC ---
+        
+        // Data Configuration (Matches songs/ folder structure)
+        const songData = [
+            { title: "Koop Island Blues", artist: "Koop", img: "https://images.genius.com/aae7c30417b83d27a3699df0536edf40.1000x1000x1.jpg", src: 'prettiestvirgin.mp3' },
+            { title: "Prettiest Virgin", artist: "Agar Agar", img: "https://f4.bcbits.com/img/a3096850356_16.jpg?w=800&q=80", src: 'PrettiestVirgin.mp3' },
+            { title: "Wondrous Place", artist: "Drug Store Romeos", img: "https://i.scdn.co/image/ab67616d0000b273860dd729a4d30fc4df0a64fc?w=800&q=80", src: 'WondrousPlace.mp3' },
+            { title: "Sky Full of Stars", artist: "Kathryn Kaye", img: "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/f2/9c/0c/f29c0c3e-4a46-524e-9f9f-b08bff8c230d/884501976206.jpg/600x600bf-60.jpg", src: 'SkyFullOfStars.mp3' },
+            { title: "Il te suffisait que je t'aime", artist: "Charles Aznavour", img: "https://cdn-images.dzcdn.net/images/cover/93edf971432d32628f5f44676f2a6b77/500x500.jpg?w=800&q=80", src: 'IlTeSuffisaitQueJeTaime.mp3' },
+            { title: "Morphine", artist: "Boy Harsher", img: "https://i.scdn.co/image/ab67616d0000b273d199934fc3acd36a4df79ac2?w=800&q=80", src: 'Morphine.mp3' },
+            { title: "Who Will Know", artist: "Shiro SAGISU", img: "https://upload.wikimedia.org/wikipedia/en/3/33/Shin_Godzilla_%28Original_Motion_Picture_Soundtrack%29.jpg?w=800&q=80", src: 'WhoWillKnow.mp3' },
+            { title: "Shower", artist: "Michelle Gurevich", img: "https://f4.bcbits.com/img/a2905710064_16.jpg?w=800&q=80", src: 'Shower.mp3' },
+            { title: "I'm That Guy", artist: "Agar Agar", img: "https://f4.bcbits.com/img/a3096850356_16.jpg?w=800&q=80", src: 'ImThatGuy.mp3' },
+            { title: "Black Car", artist: "Beach House", img: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/87/bf/a2/87bfa2fa-0e63-f55e-9ab8-589eb1cf7c2e/cover.jpg/1200x630bb.jpg", src: 'BlackCar.mp3' },
+            { title: "Welcome Progress", artist: "Scntfc", img: "https://i.scdn.co/image/ab67616d0000b273e6e132a1ec5defe38a18827d", src: 'WelcomeProgress.mp3' },
+            { title: "First Six Months of Love", artist: "Michelle Gurevich", img: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/c2/ec/7f/c2ec7f3e-7d26-c2f4-8373-ddfc24c2bbf1/859718364252_cover.jpg/486x486bb.png", src: 'FirstSixMonthsOfLove.mp3' },
+            { title: "A Lonely Detective", artist: "Destin Conrad", img: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f2/94/f3/f294f387-2181-7bb2-2bac-de8e96886982/199316234022_cover.jpg/486x486bb.png", src: 'ALonelyDetective.mp3' },
+            { title: "Run (Remastered)", artist: "Boy Harsher", img: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/88/1f/f5/881ff5d1-1214-1ee1-baba-1e24a4afbf1c/4250506829612_cover.jpg/600x600bf-60.jpg", src: 'Run.mp3' },
+            { title: "Keep In Mind", artist: "Michelle Gurevich", img: "https://is1-ssl.mzstatic.com/image/thumb/Music62/v4/bc/eb/5c/bceb5cd6-0596-c7b0-c6fe-a36f04bb89a7/859718317630_cover.jpg/1200x630bb.jpg", src: 'KeepInMind.mp3' }
+        ];
+
+        const rows = document.querySelectorAll('#songs-list .song-row');
+        const audio = new Audio();
+        
+        // UI Elements
+        const player = document.getElementById('mini-player');
+        const mpTitle = document.getElementById('mp-title');
+        const mpArtist = document.getElementById('mp-artist');
+        const mpArt = document.getElementById('mp-art');
+        const mpPlayBtn = document.getElementById('mp-play-btn');
+        const mpIconPlay = document.getElementById('mp-icon-play');
+        const mpIconPause = document.getElementById('mp-icon-pause');
+        const mpProgress = document.getElementById('mp-progress');
+        const mpVisualizer = document.getElementById('mp-visualizer');
+
+        let currentIndex = 0;
+        let isPlaying = false;
+
+        // Inject Overlays into Song List
+        rows.forEach((row, index) => {
+            const imgContainer = row.querySelector('.relative.w-12, .relative.w-14');
+            if(imgContainer) {
+                imgContainer.classList.add('song-img-container');
+                const overlay = document.createElement('div');
+                overlay.className = 'song-img-overlay';
+                // Red Bars Icon
+                overlay.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#fa2d48" stroke="none"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>`;
+                imgContainer.appendChild(overlay);
+            }
+            row.addEventListener('click', () => {
+                if (currentIndex === index && isPlaying) togglePlay();
+                else playSong(index);
+            });
+        });
+
+        function playSong(index) {
+            currentIndex = index;
+            const song = songData[index];
+            audio.src = song.src;
+            mpTitle.innerText = song.title;
+            mpArtist.innerText = song.artist;
+            mpArt.src = song.img;
+            
+            audio.play().then(() => {
+                isPlaying = true;
+                updateUIState();
+            }).catch(() => {
+                // Autoplay blocked or source not found
+                isPlaying = false;
+                updateUIState();
+            });
+        }
+
+        function togglePlay() {
+            if (audio.paused) {
+                audio.play();
+                isPlaying = true;
+            } else {
+                audio.pause();
+                isPlaying = false;
+            }
+            updateUIState();
+        }
+
+        function updateUIState() {
+            // Player Controls
+            if (isPlaying) {
+                mpIconPlay.classList.add('hidden');
+                mpIconPause.classList.remove('hidden');
+                mpVisualizer.classList.remove('opacity-0');
+                mpVisualizer.querySelectorAll('div').forEach(bar => bar.style.animationPlayState = 'running');
+            } else {
+                mpIconPlay.classList.remove('hidden');
+                mpIconPause.classList.add('hidden');
+                mpVisualizer.classList.add('opacity-0');
+                mpVisualizer.querySelectorAll('div').forEach(bar => bar.style.animationPlayState = 'paused');
+            }
+
+            // List Highlighting
+            rows.forEach((row, i) => {
+                if (i === currentIndex) {
+                    row.classList.add('bg-white/10');
+                    if (isPlaying) row.classList.add('playing');
+                    else row.classList.remove('playing');
+                } else {
+                    row.classList.remove('bg-white/10', 'playing');
+                }
+            });
+        }
+
+        mpPlayBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            togglePlay();
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                const percent = (audio.currentTime / audio.duration) * 100;
+                mpProgress.style.width = `${percent}%`;
+            }
+        });
+
+        audio.addEventListener('ended', () => {
+            let nextIndex = currentIndex + 1;
+            if (nextIndex >= songData.length) nextIndex = 0;
+            playSong(nextIndex);
+        });
+
+        // Initialize Player in Header (Fade in effect)
+        setTimeout(() => {
+            player.classList.remove('opacity-0', 'scale-95');
+            
+            // Set initial Song info
+            const firstSong = songData[0];
+            mpTitle.innerText = firstSong.title;
+            mpArtist.innerText = firstSong.artist;
+            mpArt.src = firstSong.img;
+            audio.src = firstSong.src;
+            
+            // Attempt Auto-play
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    isPlaying = true;
+                    updateUIState();
+                }).catch(() => {
+                    isPlaying = false;
+                    updateUIState();
+                });
+            }
+        }, 800);
+    });
+  </script>
+
+</body>
+</html>

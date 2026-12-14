@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qloset</title>
+    <link rel="stylesheet" href="/css/qloset.css">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css">
+</head>
+<body>
+
+    <div id="search-overlay" class="search-overlay"></div>
+
+    <header class="main-header">
+        <div class="header-top-row">
+            <div class="header-left">
+                
+                <a href="qloset.html" class="logo-link">
+                    <img src="/website elements/small-qloset.svg" alt="Qloset Logo" class="logo-image">
+                </a>
+            </div>
+
+        <div class="search-container">
+            <div class="search-input-wrapper">
+                <input type="text" class="search-bar" placeholder="Search Qloset">
+                <svg class="input-search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 21 l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                </svg>
+            </div>
+        </div>
+
+            <div class="header-right">
+                <div class="shopping-bag">
+                    <svg class="bag-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span class="bag-count">0</span>
+                    </div>
+                    <div class="hamburger-menu" id="hamburger-menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        <nav class="header-nav">
+            <ul>
+                <li><a href="#">EXPLORE</a></li>
+                <li><a href="#">BEST SELLERS</a></li>
+                <li><a href="#">YOUR MODEL</a></li>
+                <li><a href="#">SOLUTIONS</a></li>
+                <li><a href="#">WHAT'S NEW</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section"></section>
+        <section class="swiper-section">
+            <div class="swiper-container">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide card">Card 1</div>
+                    <div class="swiper-slide card">Card 2</div>
+                    <div class="swiper-slide card">Card 3</div>
+                    <div class="swiper-slide card">Card 4</div>
+                    <div class="swiper-slide card">Card 5</div>
+                    <div class="swiper-slide card">Card 6</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/swiper@8/swiper-bundle.min.js"></script>
+    <script src="/js/qloset.js"></script>
+</body>
+</html>
