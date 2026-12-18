@@ -13,7 +13,7 @@ body {
 
 @font-face {
     font-family: 'Bodoni 72 Smallcaps';
-    src: url('../fonts/Bodoni_72.woff2') format('woff2');
+    src: url('../fonts/bodoni_72.woff2') format('woff2');
     font-weight: normal;
     font-style: normal;
 }
